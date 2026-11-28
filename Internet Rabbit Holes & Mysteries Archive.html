@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE RABBIT HOLE ARCHIVE | Unexplained Mysteries & Internet Lore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        void: '#07080b',
+                        obsidian: '#0e1017',
+                        slateDark: '#151822',
+                        crimsonGlow: '#ef4444',
+                        emeraldCipher: '#10b981',
+                        violetLore: '#8b5cf6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Liquid Glass UI & Ambient Background Styling */
+        body {
+            background-color: #05060a;
+            color: #f1f5f9;
+            background-image: 
+                radial-gradient(circle at 18% 15%, rgba(139, 92, 246, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 82% 25%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 50% 85%, rgba(239, 68, 68, 0.16) 0%, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            background-attachment: fixed;
+        }
+
+        /* Floating Ambient Liquid Orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(95px);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatOrb 16s ease-in-out infinite alternate;
+        }
+        @keyframes floatOrb {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(28px, -22px) scale(1.08); }
+            100% { transform: translate(-20px, 18px) scale(0.96); }
+        }
+
+        /* Liquid Glass Surfaces */
+        .liquid-glass {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 55%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(22px) saturate(165%);
+            -webkit-backdrop-filter: blur(22px) saturate(165%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 
+                0 12px 36px -8px rgba(0, 0, 0, 0.65),
+                inset 0 1px 1px rgba(255, 255, 255, 0.32),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.06);
+            position: relative;
+            overflow: hidden;
+            animation: frameReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* Animated Liquid Light Sweep across Glass Frames */
+        .liquid-glass::after,
+        .liquid-glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(
+                110deg,
+                transparent 20%,
+                rgba(255, 255, 255, 0.09) 48%,
+                rgba(255, 255, 255, 0.16) 50%,
+                rgba(255, 255, 255, 0.09) 52%,
+                transparent 80%
+            );
+            transform: skewX(-20deg);
+            pointer-events: none;
+            animation: liquidSweep 7.5s ease-in-out infinite;
+        }
+
+        @keyframes liquidSweep {
+            0%, 55% { left: -150%; }
+            85%, 100% { left: 180%; }
+        }
+
+        @keyframes frameReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.97);
+                filter: blur(6px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes cardPopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(24px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes borderPulseGlow {
+            0%, 100% {
+                border-color: rgba(255, 255, 255, 0.14);
+            }
+            50% {
+                border-color: rgba(167, 139, 250, 0.32);
+            }
+        }
+
+        .liquid-glass-card {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(17, 20, 32, 0.55) 50%, rgba(255, 255, 255, 0.04) 100%);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            box-shadow: 
+                0 10px 30px -6px rgba(0, 0, 0, 0.65),
+                inset 0 1px 1px rgba(255, 255, 255, 0.28),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            animation: cardPopIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both, borderPulseGlow 6s ease-in-out infinite;
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .liquid-glass-card::before {
+            animation-duration: 9s;
+            animation-delay: var(--sweep-delay, 0s);
+        }
+
+        .liquid-glass-card:hover {
+            transform: translateY(-6px) scale(1.012);
+            border-color: rgba(255, 255, 255, 0.34);
+            box-shadow: 
+                0 22px 46px -10px rgba(0, 0, 0, 0.82),
+                0 0 30px rgba(139, 92, 246, 0.28),
+                inset 0 1px 1.5px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Cursor-reactive glass specular glare */
+        .glass-glare {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .liquid-glass-card:hover .glass-glare {
+            opacity: 1;
+        }
+
+        .liquid-glass-video {
+            border-color: rgba(248, 113, 113, 0.35);
+            box-shadow: 
+                0 10px 30px -6px rgba(0, 0, 0, 0.65),
+                0 0 22px rgba(239, 68, 68, 0.14),
+                inset 0 1px 1px rgba(254, 202, 202, 0.35);
+        }
+
+        .liquid-pill {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+            backdrop-filter: blur(14px) saturate(150%);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .liquid-pill:hover {
+            transform: translateY(-1.5px);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.07) 100%);
+            border-color: rgba(255, 255, 255, 0.32);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 6px 16px rgba(139, 92, 246, 0.2);
+        }
+
+        .liquid-pill-active {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.55) 0%, rgba(79, 70, 229, 0.45) 100%) !important;
+            border-color: rgba(196, 181, 253, 0.55) !important;
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+        }
+
+        .liquid-input {
+            background: rgba(10, 12, 20, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+        }
+
+        @keyframes modalSpringIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) translateY(24px);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .liquid-modal {
+            background: linear-gradient(155deg, rgba(26, 30, 46, 0.78) 0%, rgba(11, 13, 22, 0.86) 100%);
+            backdrop-filter: blur(32px) saturate(180%);
+            -webkit-backdrop-filter: blur(32px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 28px 65px -12px rgba(0, 0, 0, 0.85),
+                inset 0 1px 1.5px rgba(255, 255, 255, 0.38);
+            animation: modalSpringIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .liquid-glass-card {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(17, 20, 32, 0.55) 50%, rgba(255, 255, 255, 0.04) 100%);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            box-shadow: 
+                0 10px 30px -6px rgba(0, 0, 0, 0.65),
+                inset 0 1px 1px rgba(255, 255, 255, 0.28),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+            transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .liquid-glass-card:hover {
+            transform: translateY(-5px) scale(1.005);
+            border-color: rgba(255, 255, 255, 0.28);
+            box-shadow: 
+                0 20px 42px -10px rgba(0, 0, 0, 0.78),
+                0 0 26px rgba(139, 92, 246, 0.22),
+                inset 0 1px 1.5px rgba(255, 255, 255, 0.45);
+        }
+
+        .liquid-glass-video {
+            border-color: rgba(248, 113, 113, 0.32);
+            box-shadow: 
+                0 10px 30px -6px rgba(0, 0, 0, 0.65),
+                0 0 20px rgba(239, 68, 68, 0.1),
+                inset 0 1px 1px rgba(254, 202, 202, 0.32);
+        }
+
+        .liquid-pill {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+            backdrop-filter: blur(14px) saturate(150%);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .liquid-pill:hover {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .liquid-pill-active {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.55) 0%, rgba(79, 70, 229, 0.45) 100%) !important;
+            border-color: rgba(196, 181, 253, 0.55) !important;
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+        }
+
+        .liquid-input {
+            background: rgba(10, 12, 20, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .liquid-modal {
+            background: linear-gradient(155deg, rgba(26, 30, 46, 0.78) 0%, rgba(11, 13, 22, 0.86) 100%);
+            backdrop-filter: blur(32px) saturate(180%);
+            -webkit-backdrop-filter: blur(32px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 28px 65px -12px rgba(0, 0, 0, 0.85),
+                inset 0 1px 1.5px rgba(255, 255, 255, 0.38);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(5, 6, 10, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+        .animate-pulse-slow {
+            animation: pulseSlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-violet-500/30 selection:text-violet-200 relative overflow-x-hidden">
+
+    <!-- Ambient Liquid Glass Light Orbs -->
+    <div class="ambient-orb w-96 h-96 bg-violet-600/25 -top-16 -left-16"></div>
+    <div class="ambient-orb w-80 h-80 bg-emerald-500/15 top-1/3 right-0" style="animation-delay: -5s;"></div>
+    <div class="ambient-orb w-96 h-96 bg-rose-600/20 bottom-10 left-1/4" style="animation-delay: -10s;"></div>
+
+    <!-- Top Warning / Status Bar -->
+    <div class="relative z-10 liquid-glass border-x-0 border-t-0 px-4 py-2.5 text-xs font-mono text-red-200/95 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-red-400 shadow-[0_0_8px_rgba(248,113,113,0.9)] animate-pulse-slow"></span>
+            <span>ARCHIVE STATUS: <strong class="text-red-300">DECLASSIFIED</strong> // 20 FILES INDEXED</span>
+        </div>
+        <div class="text-slate-300/80 hidden sm:block">
+            LIQUID GLASS INTERFACE // CLICK ANY LINK BUTTON TO EXPLORE
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-pill text-violet-200 text-xs font-mono mb-3">
+                    <svg class="w-3.5 h-3.5 text-violet-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                    <span>DEEP WEB &amp; INTERNET LORE DIRECTORY</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white drop-shadow-[0_2px_16px_rgba(255,255,255,0.12)]">
+                    Disturbing Internet <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-violet-300 to-emerald-300">Rabbit Holes</span>
+                </h1>
+                <p class="mt-2.5 text-slate-300/85 max-w-2xl text-sm sm:text-base leading-relaxed">
+                    Explore all the mysteries mentioned in the viral video—plus an expanded archive of cryptic ARGs, unexplained disappearances, early-web anomalies, and eerie lore. Click any direct link to dive deeper.
+                </p>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <button id="randomBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl liquid-pill-active text-white font-medium text-sm transition active:scale-95 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                    <span>Random Rabbit Hole</span>
+                </button>
+                <button id="toggleSavedBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl liquid-pill text-slate-100 font-medium text-sm transition active:scale-95 cursor-pointer">
+                    <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                    </svg>
+                    <span>Saved (<span id="savedCount">0</span>)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search & Filter Controls (Liquid Glass Panel) -->
+        <div class="mt-8 liquid-glass rounded-3xl p-4 sm:p-5">
+            <div class="flex flex-col md:flex-row gap-4">
+                <!-- Search Input -->
+                <div class="relative flex-1">
+                    <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search rabbit holes (e.g., Cicada 3301, This Man, Smartschoolboy9, Backrooms)..." 
+                        class="w-full pl-11 pr-10 py-2.5 liquid-input focus:border-violet-400/70 focus:ring-2 focus:ring-violet-500/25 rounded-2xl text-sm text-white placeholder-slate-400 outline-none transition"
+                    >
+                    <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer" title="Clear search">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Depth Filter -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <label for="depthFilter" class="text-xs font-mono text-slate-300 uppercase">Depth Level:</label>
+                    <select id="depthFilter" class="liquid-input focus:border-violet-400/70 rounded-2xl px-3.5 py-2.5 text-sm text-slate-100 outline-none cursor-pointer">
+                        <option value="all" class="bg-slate-900">All Levels (1–5)</option>
+                        <option value="5" class="bg-slate-90">Level 5 — Extreme / Cryptic</option>
+                        <option value="4" class="bg-slate-900">Level 4 — Deep &amp; Disturbing</option>
+                        <option value="3" class="bg-slate-900">Level 3 — Unexplained</option>
+                        <option value="2" class="bg-slate-900">Level 2 — Eerie Lore</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div id="categoryFilters" class="mt-4 flex flex-wrap items-center gap-2">
+                <button data-category="all" class="filter-pill liquid-pill liquid-pill-active px-3.5 py-1.5 rounded-xl text-xs font-medium text-white transition cursor-pointer">
+                    All Files (20)
+                </button>
+                <button data-category="video" class="filter-pill liquid-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-rose-200 border-rose-400/30 transition cursor-pointer flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400 shadow-[0_0_6px_rgba(251,113,133,0.9)]"></span>
+                    Featured in Video (6)
+                </button>
+                <button data-category="Internet Mystery" class="filter-pill liquid-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200 transition cursor-pointer">
+                    Internet Mysteries
+                </button>
+                <button data-category="ARG & Cryptography" class="filter-pill liquid-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200 transition cursor-pointer">
+                    ARGs &amp; Cryptography
+                </button>
+                <button data-category="Unexplained & Paranormal" class="filter-pill liquid-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200 transition cursor-pointer">
+                    Unexplained &amp; Paranormal
+                </button>
+                <button data-category="Early Web & YouTube" class="filter-pill liquid-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200 transition cursor-pointer">
+                    Early Web &amp; YouTube
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Cards Grid -->
+    <main class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-16 flex-1">
+        <div class="flex items-center justify-between mb-4">
+            <p id="resultsCounter" class="text-xs font-mono text-slate-300/80">SHOWING 20 ARCHIVED RECORDS</p>
+            <span class="text-xs text-slate-400">Tip: Click links directly to open in new tab</span>
+        </div>
+
+        <!-- Grid Container -->
+        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards injected via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-20 liquid-glass rounded-3xl mt-4">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full liquid-pill text-slate-300 mb-4">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white">No Matching Rabbit Holes Found</h3>
+            <p class="text-sm text-slate-300/80 mt-1 max-w-md mx-auto">Try clearing your search terms or switching back to "All Files" to browse the full archive.</p>
+            <button id="resetFiltersBtn" class="mt-5 px-4 py-2 rounded-2xl liquid-pill-active text-white text-sm font-medium transition cursor-pointer">
+                Reset All Filters
+            </button>
+        </div>
+    </main>
+
+    <!-- Dossier Detail Modal (Liquid Glass) -->
+    <div id="dossierModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md transition-opacity duration-300">
+        <div class="liquid-modal rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative">
+            <!-- Modal Header -->
+            <div class="sticky top-0 bg-slate-900/60 backdrop-blur-xl border-b border-white/15 px-6 py-4 flex items-start justify-between gap-4 z-10">
+                <div>
+                    <div id="modalBadges" class="flex flex-wrap items-center gap-2 mb-1.5"></div>
+                    <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white"></h2>
+                </div>
+                <button id="closeModalBtn" class="p-2 rounded-xl liquid-pill text-slate-200 hover:text-white transition cursor-pointer" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-6">
+                <!-- Metadata Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 liquid-input p-3.5 rounded-2xl font-mono text-xs">
+                    <div>
+                        <span class="text-slate-400 block">ORIGIN / ERA</span>
+                        <span id="modalEra" class="text-white font-semibold mt-0.5 block"></span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block">STATUS</span>
+                        <span id="modalStatus" class="text-emerald-300 font-semibold mt-0.5 block"></span>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="text-slate-400 block">RABBIT HOLE DEPTH</span>
+                        <span id="modalDepthText" class="text-rose-300 font-semibold mt-0.5 block"></span>
+                    </div>
+                </div>
+
+                <!-- Full Story / Lore -->
+                <div>
+                    <h3 class="text-xs font-mono uppercase tracking-wider text-violet-300 mb-2">Case Summary &amp; Lore</h3>
+                    <p id="modalDescription" class="text-slate-200 text-sm sm:text-base leading-relaxed"></p>
+                </div>
+
+                <!-- Key Clues / Facts -->
+                <div>
+                    <h3 class="text-xs font-mono uppercase tracking-wider text-violet-300 mb-2">Key Details &amp; Clues</h3>
+                    <ul id="modalFacts" class="space-y-2 text-sm text-slate-200"></ul>
+                </div>
+
+                <!-- Direct Clickable Links Section -->
+                <div class="pt-3 border-t border-white/15">
+                    <h3 class="text-xs font-mono uppercase tracking-wider text-emerald-300 mb-3 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                        <span>Direct Investigation Links (Click to Open)</span>
+                    </h3>
+                    <div id="modalLinks" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none liquid-glass text-white px-4 py-3 rounded-2xl text-sm flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.9)]"></span>
+        <span id="toastMessage">Saved to your list</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 liquid-glass border-x-0 border-b-0 py-6 px-4 text-center text-xs text-slate-400 font-mono">
+        <p>THE RABBIT HOLE ARCHIVE // LIQUID GLASS EDITION</p>
+        <p class="mt-1 text-slate-500">All external links open reliable encyclopedic, documentary, and community research portals in a new tab.</p>
+    </footer>
+
+    <script>
+        /**
+         * Comprehensive Dataset of Internet Rabbit Holes
+         * Includes all 6 entries from the user's video + 14 iconic internet mysteries
+         */
+        const rabbitHoles = [
+            // --- 6 FEATURED IN VIDEO ---
+            {
+                id: "this-man",
+                title: "This Man (thisman.org)",
+                featuredInVideo: true,
+                videoOrder: 1,
+                category: "Internet Mystery",
+                era: "2006 – 2009",
+                status: "Unmasked Hoax / Viral Art",
+                depth: 3,
+                summary: "A mysterious composite sketch of a balding man with thick eyebrows allegedly appeared in the dreams of thousands of people worldwide who had never met him.",
+                fullDetails: "In 2008, a website called thisman.org launched claiming that since January 2006, over 2,000 people across major cities like Los Angeles, Berlin, São Paulo, and Beijing had seen the exact same face in their dreams—often receiving life advice from him. It was later revealed to be a guerrilla marketing and sociological art project created by Italian sociologist and marketer Andrea Natella.",
+                facts: [
+                    "Flyers asking 'Ever Dream This Man?' appeared in cities worldwide.",
+                    "Inspired horror films, manga adaptations, and widespread creepypasta lore.",
+                    "Created by Italian marketing agency Guerilla Marketing (Andrea Natella)."
+                ],
+                links: [
+                    { label: "Wikipedia Article", url: "https://en.wikipedia.org/wiki/This_Man", type: "wiki" },
+                    { label: "YouTube Documentaries", url: "https://www.youtube.com/results?search_query=This+Man+ever+dream+this+man+explained", type: "youtube" },
+                    { label: "Reddit Discussions", url: "https://www.reddit.com/search/?q=Ever+Dream+This+Man", type: "reddit" }
+                ]
+            },
+            {
+                id: "smartschoolboy9",
+                title: "Smartschoolboy9",
+                featuredInVideo: true,
+                videoOrder: 2,
+                category: "Internet Mystery",
+                era: "2024",
+                status: "Active Investigation / Viral Lore",
+                depth: 5,
+                summary: "A deeply unsettling social media rabbit hole uncovered by online sleuths involving bizarre, heavily edited accounts and disturbing persona roleplay.",
+                fullDetails: "Originating on Reddit's r/InternetMysteries in mid-2024, users stumbled upon a network of strange Instagram and Facebook accounts operated by an individual posting surreal, heavily manipulated imagery and unsettling captions. The discovery sparked massive deep-dive investigations across YouTube and Reddit.",
+                facts: [
+                    "First brought to widespread attention via Reddit's r/InternetMysteries.",
+                    "Involves interconnected alt-accounts with distinct edited visual motifs.",
+                    "Became one of the most talked-about modern internet rabbit holes."
+                ],
+                links: [
+                    { label: "YouTube Deep Dives", url: "https://www.youtube.com/results?search_query=smartschoolboy9+rabbit+hole+explained", type: "youtube" },
+                    { label: "Reddit Investigation Threads", url: "https://www.reddit.com/search/?q=smartschoolboy9", type: "reddit" },
+                    { label: "Google Search Archive", url: "https://www.google.com/search?q=smartschoolboy9+internet+mystery", type: "web" }
+                ]
+            },
+            {
+                id: "bennington-triangle",
+                title: "The Bennington Triangle",
+                featuredInVideo: true,
+                videoOrder: 3,
+                category: "Unexplained & Paranormal",
+                era: "1945 – 1950",
+                status: "Unsolved Disappearances",
+                depth: 4,
+                summary: "A region in southwestern Vermont centered around Glastenbury Mountain where at least five people vanished without a trace between 1945 and 1950.",
+                fullDetails: "Coined by New England author Joseph A. Citro, the Bennington Triangle encompasses Glastenbury Mountain and surrounding towns in Vermont. Between 1945 and 1950, five individuals—including an 18-year-old Bennington College student Paula Welden and an 8-year-old boy Paul Jepson—disappeared under baffling circumstances, leaving almost zero physical evidence despite massive search parties.",
+                facts: [
+                    "Paula Welden vanished on the Long Trail on December 1, 1946.",
+                    "Only one body (Frieda Langer) was ever recovered months later in an area previously searched.",
+                    "Local folklore attributes the area to strange weather, magnetic anomalies, and Indigenous legends."
+                ],
+                links: [
+                    { label: "Wikipedia Article", url: "https://en.wikipedia.org/wiki/Bennington_Triangle", type: "wiki" },
+                    { label: "YouTube Documentaries", url: "https://www.youtube.com/results?search_query=Bennington+Triangle+mystery+documentary", type: "youtube" },
+                    { label: "Google Maps Location", url: "https://www.google.com/maps/search/Glastenbury+Mountain+Vermont", type: "web" }
+                ]
+            },
+            {
+                id: "esther-cox-haunting",
+                title: "Esther Cox Haunting (Amherst Mystery)",
+                featuredInVideo: true,
+                videoOrder: 4,
+                category: "Unexplained & Paranormal",
+                era: "1878 – 1879",
+                status: "Historical Poltergeist Case",
+                depth: 3,
+                summary: "Known as the Great Amherst Mystery, this 19th-century Canadian case involved violent poltergeist phenomena centered around a young woman named Esther Cox.",
+                fullDetails: "In Amherst, Nova Scotia, beginning in September 1878, 18-year-old Esther Cox experienced terrifying physical and paranormal events after surviving a traumatic assault. Witnesses—including doctors, clergy, and investigator Walter Hubbell—reported levitating objects, spontaneous fires, loud knockings, and messages scratched into bedroom walls.",
+                facts: [
+                    "Investigated firsthand by actor and researcher Walter Hubbell, who lived in the house for weeks.",
+                    "A doctor witnessed a pillow move on its own and objects fly across the room.",
+                    "Remains one of North America's best-documented 19th-century poltergeist cases."
+                ],
+                links: [
+                    { label: "Wikipedia (Great Amherst Mystery)", url: "https://en.wikipedia.org/wiki/Great_Amherst_Mystery", type: "wiki" },
+                    { label: "YouTube History & Lore", url: "https://www.youtube.com/results?search_query=Esther+Cox+Great+Amherst+Mystery", type: "youtube" },
+                    { label: "Google Search Archive", url: "https://www.google.com/search?q=Esther+Cox+Haunting+Amherst+Mystery", type: "web" }
+                ]
+            },
+            {
+                id: "jesse-nimajupol",
+                title: "Jesse Nimajupol",
+                featuredInVideo: true,
+                videoOrder: 5,
+                category: "Internet Mystery",
+                era: "2020s",
+                status: "Obscure Digital Trail",
+                depth: 4,
+                summary: "An obscure, cryptic internet search rabbit hole circulated in short-form mystery videos involving unusual digital footprints and bizarre social media profiles.",
+                fullDetails: "Featured in viral 'disturbing internet rabbit holes' compilations, Jesse Nimajupol represents the phenomenon of hyper-obscure personal profiles and strange digital artifacts that circulate in niche mystery communities, prompting viewers to piece together fragmented online trails.",
+                facts: [
+                    "Gained traction through viral TikTok and YouTube mystery countdowns.",
+                    "Illustrates how obscure names become focal points for internet sleuthing.",
+                    "Often discussed alongside algorithmic rabbit holes and bizarre online personas."
+                ],
+                links: [
+                    { label: "YouTube Search", url: "https://www.youtube.com/results?search_query=Jesse+Nimajupol", type: "youtube" },
+                    { label: "Google Search Archive", url: "https://www.google.com/search?q=Jesse+Nimajupol", type: "web" },
+                    { label: "Reddit Search", url: "https://www.reddit.com/search/?q=Jesse+Nimajupol", type: "reddit" }
+                ]
+            },
+            {
+                id: "cicada-3301",
+                title: "Cicada 3301",
+                featuredInVideo: true,
+                videoOrder: 6,
+                category: "ARG & Cryptography",
+                era: "2012 – 2014",
+                status: "Unsolved Final Puzzle (Liber Primus)",
+                depth: 5,
+                summary: "A legendary anonymous organization that posted three sets of ultra-complex cryptographic puzzles on 4chan to recruit 'highly intelligent individuals.'",
+                fullDetails: "Starting on January 4, 2012, Cicada 3301 launched a series of global puzzles combining steganography, PGP signatures, number theory, Mayan numerals, occult literature, and physical GPS coordinates with QR codes taped to lampposts in 14 cities worldwide. The 2014 puzzle revolved around an encrypted rune book called 'Liber Primus,' most of which remains uncracked today.",
+                facts: [
+                    "Used physical dead-drops across the US, Europe, Asia, and Australia.",
+                    "Authenticated genuine clues using a strict PGP cryptographic key.",
+                    "Only ~19 pages of the 58-page 'Liber Primus' rune book have been decrypted."
+                ],
+                links: [
+                    { label: "Wikipedia Article", url: "https://en.wikipedia.org/wiki/Cicada_3301", type: "wiki" },
+                    { label: "LEMMiNO Documentary", url: "https://www.youtube.com/results?search_query=Cicada+3301+LEMMiNO+documentary", type: "youtube" },
+                    { label: "r/cicada Community", url: "https://www.reddit.com/r/cicada/", type: "reddit" }
+                ]
+            },
+
+            // --- ADDITIONAL EXPANDED RABBIT HOLES (14 MORE) ---
+            {
+                id: "lake-city-quiet-pills",
+                title: "Lake City Quiet Pills",
+                featuredInVideo: false,
+                category: "Internet Mystery",
+                era: "2009 – 2013",
+                status: "Unsolved / Suspected Covert Network",
+                depth: 5,
+                summary: "A bizarre Reddit discovery involving an elderly user named 'ReligionOfPeace' whose image-hosting site contained hidden HTML source code messages resembling mercenary job postings.",
+                fullDetails: "After a beloved Reddit user passed away, fellow users inspected the source code of his quirky image-hosting website (lakecityquietpills.com). Hidden inside the HTML were coded conversations discussing 'jobs,' travel logistics to Dubai, and security operations—leading investigators to suspect an underground private military or intelligence bulletin board.",
+                facts: [
+                    "Hidden messages were embedded directly inside HTML comments.",
+                    "Dates in the hidden logs eerily coincided with high-profile covert incidents.",
+                    "One of Reddit's most famous and chilling unsolved mysteries."
+                ],
+                links: [
+                    { label: "YouTube Deep Dives", url: "https://www.youtube.com/results?search_query=Lake+City+Quiet+Pills+explained", type: "youtube" },
+                    { label: "Reddit Threads", url: "https://www.reddit.com/search/?q=Lake+City+Quiet+Pills", type: "reddit" },
+                    { label: "Google Archive", url: "https://www.google.com/search?q=Lake+City+Quiet+Pills+mystery", type: "web" }
+                ]
+            },
+            {
+                id: "markovian-parallax-denigrate",
+                title: "Markovian Parallax Denigrate",
+                featuredInVideo: false,
+                category: "Early Web & YouTube",
+                era: "1996",
+                status: "Unsolved Usenet Anomaly",
+                depth: 4,
+                summary: "Hundreds of nonsensical, gibberish-filled messages posted across Usenet newsgroups in 1996, often called 'the internet's oldest unsolved mystery.'",
+                fullDetails: "In August 1996, hundreds of bizarre messages bearing the subject line 'Markovian parallax denigrate' flooded various Usenet groups. Each post contained seemingly random strings of English words with no clear grammar or purpose. Theories range from early spam-filter testing and Cold War spy codes to experimental Markov-chain bots.",
+                facts: [
+                    "Posted across unrelated Usenet groups like alt.religion.christian and sci.math.",
+                    "Mentioned in numerous deep-dive articles as the earliest web enigma.",
+                    "No definitive creator has ever proven responsibility."
+                ],
+                links: [
+                    { label: "Wikipedia Article", url: "https://en.wikipedia.org/wiki/Markovian_parallax_denigrate", type: "wiki" },
+                    { label: "YouTube Explanations", url: "https://www.youtube.com/results?search_query=Markovian+Parallax+Denigrate", type: "youtube" },
+                    { label: "Reddit Discussions", url: "https://www.reddit.com/search/?q=Markovian+Parallax+Denigrate", type: "reddit" }
+                ]
+            },
+            {
+                id: "uvb-76-the-buzzer",
+                title: "UVB-76 (The Buzzer)",
+                featuredInVideo: false,
+                category: "Unexplained & Paranormal",
+                era: "1970s – Present",
+                status: "Active Broadcast",
+                depth: 4,
+                summary: "A mysterious Russian shortwave radio station that has broadcast a monotonous buzzing tone 24/7 for decades, interrupted only by cryptic Russian voice messages.",
+                fullDetails: "Broadcasting on 4625 kHz, UVB-76 emits a short, monotonous buzz roughly 25 times per minute, day and night. On rare occasions, the buzzing stops and a live voice reads out strings of Russian names and numbers (e.g., 'UVB-76, UVB-76. 93 882 NAIMINA 74 14 35 74'). It is widely believed to be operated by the Russian military.",
+                facts: [
+                    "Anyone with a shortwave receiver or online WebSDR can listen to it live right now.",
+                    "Sometimes background noises like footsteps or muffled speech can be heard near the mic.",
+                    "Often linked to Russia's Cold War 'Dead Hand' nuclear perimeter system."
+                ],
+                links: [
+                    { label: "Wikipedia (UVB-76)", url: "https://en.wikipedia.org/wiki/UVB-76", type: "wiki" },
+                    { label: "Listen to Recordings on YouTube", url: "https://www.youtube.com/results?search_query=UVB-76+The+Buzzer+voice+message+recording", type: "youtube" },
+                    { label: "Google Search", url: "https://www.google.com/search?q=UVB-76+The+Buzzer+live+stream", type: "web" }
+                ]
+            },
+            {
+                id: "erratas",
+                title: "Erratas",
+                featuredInVideo: false,
+                category: "ARG & Cryptography",
+                era: "2015 – 2019",
+                status: "Solved / Viral Music & Art ARG",
+                depth: 4,
+                summary: "A chilling urban legend claiming that searching the word 'Erratas' on YouTube or Google triggers a sinister corporate surveillance algorithm.",
+                fullDetails: "What began as an eerie Reddit post warning people never to search 'Erratas'—accompanied by a creepy police sketch-style face—spiraled into a labyrinth of cryptic YouTube channels, distorted audio tracks, and fake corporate manuals. It was eventually uncovered as an elaborate viral promotional ARG for an experimental musician known as 'KFC Murder Chicks.'",
+                facts: [
+                    "Featured a distorted composite sketch face dubbed 'The Erratas Man.'",
+                    "Connected dozens of obscure YouTube videos uploaded under random character strings.",
+                    "Masterminded by experimental music producer DJ Rozwell."
+                ],
+                links: [
+                    { label: "YouTube Deep Dives", url: "https://www.youtube.com/results?search_query=Erratas+mystery+explained", type: "youtube" },
+                    { label: "Reddit Threads", url: "https://www.reddit.com/search/?q=Erratas+mystery", type: "reddit" },
+                    { label: "Google Archive", url: "https://www.google.com/search?q=Erratas+internet+mystery", type: "web" }
+                ]
+            },
+            {
+                id: "petscop",
+                title: "Petscop",
+                featuredInVideo: false,
+                category: "ARG & Cryptography",
+                era: "2017 – 2019",
+                status: "Completed Masterpiece Web Series",
+                depth: 4,
+                summary: "A Let's Play web series purporting to showcase an unfinished 1997 PlayStation game that hides dark psychological secrets beneath its cute exterior.",
+                fullDetails: "Narrated by a player named Paul, Petscop starts as a bright, cheerful creature-catching game called 'Gift Plane.' After entering a secret code on the controller, Paul unlocks the dark, empty 'Newmaker Plane,' uncovering disturbing themes of family trauma, adoption, and hidden AI recordings.",
+                facts: [
+                    "Consists of 24 episodes uploaded between March 2017 and September 2019.",
+                    "Created by Tony Domenico using custom 3D software to mimic authentic PS1 graphics.",
+                    "Spawned thousands of hours of frame-by-frame community decoding."
+                ],
+                links: [
+                    { label: "Wikipedia Article", url: "https://en.wikipedia.org/wiki/Petscop", type: "wiki" },
+                    { label: "Watch Petscop on YouTube", url: "https://www.youtube.com/results?search_query=Petscop+1", type: "youtube" },
+                    { label: "r/Petscop Community", url: "https://www.reddit.com/r/Petscop/", type: "reddit" }
+                ]
+            },
+            {
+                id: "the-backrooms",
+                title: "The Backrooms",
+                featuredInVideo: false,
+                category: "Internet Mystery",
+                era: "2019 – Present",
+                status: "Global Collaborative Lore",
+                depth: 2,
+                summary: "If you're not careful and noclip out of reality in the wrong areas, you'll end up in 600 million square miles of mono-yellow rooms and buzzing fluorescent lights.",
+                fullDetails: "Originating from a single unsettling photograph posted on 4chan's /x/ board in May 2019, The Backrooms exploded into a massive collaborative mythos featuring thousands of 'Levels,' entities, and found-footage short films—most notably Kane Pixels' viral YouTube series.",
+                facts: [
+                    "The original photo was taken inside a former furniture store in Oshkosh, Wisconsin.",
+                    "Popularized the 'liminal space' aesthetic across the internet.",
+                    "Adapted into a major feature film produced by A24."
+                ],
+                links: [
+                    { label: "Wikipedia Article", url: "https://en.wikipedia.org/wiki/The_Backrooms", type: "wiki" },
+                    { label: "Kane Pixels Found Footage", url: "https://www.youtube.com/results?search_query=Kane+Pixels+The+Backrooms+Found+Footage", type: "youtube" },
+                    { label: "r/backrooms Community", url: "https://www.reddit.com/r/backrooms/", type: "reddit" }
+                ]
+            },
+            {
+                id: "dyatlov-pass",
+                title: "The Dyatlov Pass Incident",
+                featuredInVideo: false,
+                category: "Unexplained & Paranormal",
+                era: "February 1959",
+                status: "Historical Mystery",
+                depth: 4,
+                summary: "Nine experienced Soviet hikers mysteriously cut their way out of their tent from the inside in sub-zero Ural Mountain temperatures and perished under bizarre circumstances.",
+                fullDetails: "In February 1959, nine ski hikers led by Igor Dyatlov set up camp on Kholat Syakhl ('Dead Mountain'). Something caused them to slash open their tent from within and flee barefoot into -30°C snow. Several victims suffered severe internal blunt-force trauma without external wounds, and traces of radioactivity were found on some clothing.",
+                facts: [
+                    "The mountain pass was renamed Dyatlov Pass in honor of the expedition leader.",
+                    "A 2021 scientific study suggested a rare 'slab avalanche' could explain the internal injuries.",
+                    "Conspiracy theories range from infrasound panic to secret military weapons testing."
+                ],
+                links: [
+                    { label: "Wikipedia Article", url: "https://en.wikipedia.org/wiki/Dyatlov_Pass_incident", type: "wiki" },
+                    { label: "LEMMiNO Documentary", url: "https://www.youtube.com/results?search_query=Dyatlov+Pass+LEMMiNO", type: "youtube" },
+                    { label: "Google Search", url: "https://www.google.com/search?q=Dyatlov+Pass+incident", type: "web" }
+                ]
+            },
+            {
+                id: "a858-reddit",
+                title: "A858 (r/A858DE45F56D9BC9)",
+                featuredInVideo: false,
+                category: "ARG & Cryptography",
+                era: "2011 – 2016",
+                status: "Solved / Cryptography Project",
+                depth: 4,
+                summary: "A mysterious subreddit that posted thousands of blocks of encrypted hexadecimal code every few hours for five years.",
+                fullDetails: "Created in 2011, the subreddit r/A858DE45F56D9BC9 posted nothing but long strings of hexadecimal characters multiple times a day. A dedicated community of cryptographers formed to crack the posts, occasionally uncovering ASCII art (like Stonehenge) and hidden messages before the creator finally revealed it was a private cryptographic practice project.",
+                facts: [
+                    "Amassed over 13,000 subscribers trying to crack its ciphers.",
+                    "Some posts used DES and AES encryption schemes.",
+                    "Featured in Forbes and major tech publications."
+                ],
+                links: [
+                    { label: "r/Solving_A858 Archive", url: "https://www.reddit.com/r/Solving_A858/", type: "reddit" },
+                    { label: "YouTube Explanations", url: "https://www.youtube.com/results?search_query=A858+reddit+mystery+explained", type: "youtube" },
+                    { label: "Google Search", url: "https://www.google.com/search?q=A858DE45F56D9BC9+reddit+mystery", type: "web" }
+                ]
+            },
+            {
+                id: "webdriver-torso",
+                title: "Webdriver Torso",
+                featuredInVideo: false,
+                category: "Early Web & YouTube",
+                era: "2013 – Present",
+                status: "Solved / Google Automated Testing",
+                depth: 2,
+                summary: "A YouTube channel that uploaded over 600,000 automated 11-second videos consisting solely of flashing red and blue rectangles and eerie electronic beeps.",
+                fullDetails: "In 2013 and 2014, internet sleuths noticed a channel uploading a new 11-second video nearly every minute. Each video showed shifting red and blue rectangles accompanied by computer-generated tones—leading to wild theories about spy broadcasts and alien signals. Google later confirmed it was an internal YouTube video quality testing tool.",
+                facts: [
+                    "Searching 'Webdriver Torso' on Google or YouTube triggers hidden Easter egg animations.",
+                    "One anomalous video briefly showed the Eiffel Tower at night.",
+                    "Created by Google Zurich engineers to verify video compression quality."
+                ],
+                links: [
+                    { label: "Wikipedia Article", url: "https://en.wikipedia.org/wiki/Webdriver_Torso", type: "wiki" },
+                    { label: "YouTube Channel & Videos", url: "https://www.youtube.com/results?search_query=Webdriver+Torso", type: "youtube" },
+                    { label: "Google Easter Egg Search", url: "https://www.google.com/search?q=Webdriver+Torso", type: "web" }
+                ]
+            },
+            {
+                id: "unfavorable-semicircle",
+                title: "Unfavorable Semicircle",
+                featuredInVideo: false,
+                category: "Early Web & YouTube",
+                era: "2015 – 2016",
+                status: "Unsolved YouTube Anomaly",
+                depth: 4,
+                summary: "A YouTube channel that uploaded over 76,000 cryptic, seconds-long abstract videos featuring strange symbols and distorted audio before suddenly vanishing.",
+                fullDetails: "Between March 2015 and February 2016, the channel 'Unfavorable Semicircle' uploaded tens of thousands of bizarre videos titled with the Zodiac symbol for Sagittarius and a number. The videos contained pixelated frames and voice clips reading random letters and numbers—until YouTube banned the account for spam.",
+                facts: [
+                    "Uploaded up to 3 videos per minute for nearly a year.",
+                    "When composite-stacked by sleuths, frames revealed hidden geometric patterns.",
+                    "Unlike Webdriver Torso, Google has never claimed ownership of it."
+                ],
+                links: [
+                    { label: "Wikipedia Article", url: "https://en.wikipedia.org/wiki/Unfavorable_Semicircle", type: "wiki" },
+                    { label: "YouTube Deep Dives", url: "https://www.youtube.com/results?search_query=Unfavorable+Semicircle+explained", type: "youtube" },
+                    { label: "Reddit Archive", url: "https://www.reddit.com/r/UnfavorableSemicircle/", type: "reddit" }
+                ]
+            },
+            {
+                id: "kanye-quest-3030",
+                title: "Kanye Quest 3030",
+                featuredInVideo: false,
+                category: "ARG & Cryptography",
+                era: "2013",
+                status: "Solved / Ascensionism Cult ARG",
+                depth: 4,
+                summary: "A seemingly comedic RPG Maker game starring Kanye West that hid a secret portal leading to a mysterious 'Ascensionism' recruitment terminal.",
+                fullDetails: "Released in 2013 as a parody hip-hop RPG, players discovered two years later that typing the word 'ASCEND' into a specific terminal inside the game unlocked a hidden, unnerving text-based interface. Answering its philosophical questions prompted players to enter their real-world address for 'further instructions.'",
+                facts: [
+                    "The hidden secret went undiscovered for nearly two full years after release.",
+                    "Linked to an esoteric group called 'Ascensionism.'",
+                    "Later revealed to be an elaborate experimental game design project."
+                ],
+                links: [
+                    { label: "Wikipedia Article", url: "https://en.wikipedia.org/wiki/Kanye_Quest_3030", type: "wiki" },
+                    { label: "YouTube Mystery Breakdown", url: "https://www.youtube.com/results?search_query=Kanye+Quest+3030+ascensionism+explained", type: "youtube" },
+                    { label: "Reddit Discussions", url: "https://www.reddit.com/search/?q=Kanye+Quest+3030", type: "reddit" }
+                ]
+            },
+            {
+                id: "sad-satan",
+                title: "Sad Satan",
+                featuredInVideo: false,
+                category: "Internet Mystery",
+                era: "2015",
+                status: "Infamous Dark Web Horror Lore",
+                depth: 5,
+                summary: "An eerie, monochrome first-person horror game allegedly downloaded from a Tor onion link that featured disturbing audio loops and subliminal flashes.",
+                fullDetails: "First showcased on the YouTube channel 'Obscure Horror Corner' in 2015, Sad Satan featured a player walking down endless dark corridors while distorted reverse audio and historical crime references flashed on screen. The controversy deepened when dangerous 'clone' versions began circulating online.",
+                facts: [
+                    "Created using the Terror Engine.",
+                    "Contains reversed audio samples from Charles Manson, Jimmy Savile, and Hong Kong 97.",
+                    "Warning: Only watch documentary breakdowns; never download unverified files."
+                ],
+                links: [
+                    { label: "Wikipedia Article", url: "https://en.wikipedia.org/wiki/Sad_Satan", type: "wiki" },
+                    { label: "YouTube Documentary", url: "https://www.youtube.com/results?search_query=Sad+Satan+mystery+explained", type: "youtube" },
+                    { label: "Reddit Discussions", url: "https://www.reddit.com/search/?q=Sad+Satan+game+mystery", type: "reddit" }
+                ]
+            },
+            {
+                id: "wyoming-incident",
+                title: "The Wyoming Incident",
+                featuredInVideo: false,
+                category: "Early Web & YouTube",
+                era: "2006 – 2007",
+                status: "Classic Creepypasta / Broadcast Lore",
+                depth: 3,
+                summary: "A viral internet legend claiming a local TV broadcast in Niobrara County, Wyoming was hijacked by creepy disembodied 3D heads and disturbing frequencies.",
+                fullDetails: "Inspired by real-life broadcast signal intrusions like the 1987 Max Headroom incident, The Wyoming Incident became a foundational piece of early YouTube horror lore. The eerie videos featured floating CGI heads staring blankly with unsettling captions like 'YOU WILL SEE SUCH PRETTY THINGS.'",
+                facts: [
+                    "Created as an ARG/horror fiction project on the Something Awful forums.",
+                    "Niobrara County doesn't even have its own local TV station—a key clue to its fictional origin.",
+                    "Helped pioneer the 'analog horror' genre on YouTube."
+                ],
+                links: [
+                    { label: "YouTube Original & Breakdowns", url: "https://www.youtube.com/results?search_query=The+Wyoming+Incident+explained", type: "youtube" },
+                    { label: "Reddit Lore Threads", url: "https://www.reddit.com/search/?q=Wyoming+Incident", type: "reddit" },
+                    { label: "Google Search", url: "https://www.google.com/search?q=The+Wyoming+Incident+creepypasta", type: "web" }
+                ]
+            },
+            {
+                id: "terminal-00",
+                title: "Terminal 00 (Angus Nicneven)",
+                featuredInVideo: false,
+                category: "Early Web & YouTube",
+                era: "2014 – Present",
+                status: "Active Surreal Web Labyrinth",
+                depth: 3,
+                summary: "A sprawling, hypnotic web-art labyrinth filled with thousands of interconnected pages, abstract geometry, poetic lore, and hidden pathways.",
+                fullDetails: "Created by artist Angus Nicneven, Terminal 00 (angusnicneven.com) is an atmospheric surrealist web experience. Visitors click through cryptic symbols, glitch art, and ambient soundscapes to explore an immense digital universe with hidden secrets buried hundreds of clicks deep.",
+                facts: [
+                    "Contains thousands of hand-crafted HTML pages and interconnected puzzles.",
+                    "Features a cult following of explorers mapping out its deepest branches.",
+                    "Safe, artistic, and endlessly fascinating to click through."
+                ],
+                links: [
+                    { label: "Visit Terminal 00 Website", url: "https://angusnicneven.com/", type: "web" },
+                    { label: "YouTube Exploration Videos", url: "https://www.youtube.com/results?search_query=Terminal+00+Angus+Nicneven+explained", type: "youtube" },
+                    { label: "Reddit Discussions", url: "https://www.reddit.com/search/?q=Terminal+00+Angus+Nicneven", type: "reddit" }
+                ]
+            }
+        ];
+
+        // --- STATE MANAGEMENT ---
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let depthFilter = 'all';
+        let showSavedOnly = false;
+        let savedIds = JSON.parse(localStorage.getItem('rabbitHoleSaved') || '[]');
+
+        // --- DOM ELEMENTS ---
+        const cardsGrid = document.getElementById('cardsGrid');
+        const emptyState = document.getElementById('emptyState');
+        const resultsCounter = document.getElementById('resultsCounter');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const depthFilterSelect = document.getElementById('depthFilter');
+        const categoryPills = document.querySelectorAll('.filter-pill');
+        const randomBtn = document.getElementById('randomBtn');
+        const toggleSavedBtn = document.getElementById('toggleSavedBtn');
+        const savedCountEl = document.getElementById('savedCount');
+        const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+        // Modal Elements
+        const dossierModal = document.getElementById('dossierModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalBadges = document.getElementById('modalBadges');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalEra = document.getElementById('modalEra');
+        const modalStatus = document.getElementById('modalStatus');
+        const modalDepthText = document.getElementById('modalDepthText');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalFacts = document.getElementById('modalFacts');
+        const modalLinks = document.getElementById('modalLinks');
+
+        // Toast Elements
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        let toastTimeout;
+
+        // --- HELPER FUNCTIONS ---
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        function updateSavedCount() {
+            savedCountEl.textContent = savedIds.length;
+        }
+
+        function toggleBookmark(id, event) {
+            if (event) event.stopPropagation();
+            const index = savedIds.indexOf(id);
+            if (index === -1) {
+                savedIds.push(id);
+                showToast("Bookmarked to Saved List");
+            } else {
+                savedIds.splice(index, 1);
+                showToast("Removed from Saved List");
+            }
+            localStorage.setItem('rabbitHoleSaved', JSON.stringify(savedIds));
+            updateSavedCount();
+            renderCards();
+        }
+
+        function getDepthBars(level) {
+            let bars = '';
+            for (let i = 1; i <= 5; i++) {
+                const active = i <= level;
+                const colorClass = level >= 5 ? 'bg-red-500' : level === 4 ? 'bg-amber-500' : 'bg-violet-500';
+                bars += `<span class="w-2.5 h-1.5 rounded-sm ${active ? colorClass : 'bg-slate-800'}"></span>`;
+            }
+            return bars;
+        }
+
+        function getLinkIcon(type) {
+            if (type === 'youtube') {
+                return `<svg class="w-3.5 h-3.5 text-red-400 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`;
+            }
+            if (type === 'wiki') {
+                return `<svg class="w-3.5 h-3.5 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>`;
+            }
+            if (type === 'reddit') {
+                return `<svg class="w-3.5 h-3.5 text-orange-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>`;
+            }
+            return `<svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>`;
+        }
+
+        // --- RENDERING ---
+        function renderCards() {
+            const filtered = rabbitHoles.filter(item => {
+                // Saved Filter
+                if (showSavedOnly && !savedIds.includes(item.id)) return false;
+
+                // Category Filter
+                if (activeCategory === 'video' && !item.featuredInVideo) return false;
+                if (activeCategory !== 'all' && activeCategory !== 'video' && item.category !== activeCategory) return false;
+
+                // Depth Filter
+                if (depthFilter !== 'all' && item.depth !== parseInt(depthFilter, 10)) return false;
+
+                // Search Filter
+                if (searchQuery.trim() !== '') {
+                    const q = searchQuery.toLowerCase();
+                    const matchTitle = item.title.toLowerCase().includes(q);
+                    const matchSummary = item.summary.toLowerCase().includes(q);
+                    const matchCategory = item.category.toLowerCase().includes(q);
+                    return matchTitle || matchSummary || matchCategory;
+                }
+
+                return true;
+            });
+
+            resultsCounter.textContent = `SHOWING ${filtered.length} OF ${rabbitHoles.length} ARCHIVED RECORDS`;
+
+            if (filtered.length === 0) {
+                cardsGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            cardsGrid.innerHTML = filtered.map((item, idx) => {
+                const isSaved = savedIds.includes(item.id);
+                const staggerDelay = Math.min(idx * 55, 600);
+                const sweepDelay = (idx % 5) * 1.4;
+                return `
+                <article 
+                    onmousemove="handleCardGlare(event, this)"
+                    style="animation-delay: ${staggerDelay}ms; --sweep-delay: ${sweepDelay}s;"
+                    class="liquid-glass-card ${item.featuredInVideo ? 'liquid-glass-video' : ''} rounded-3xl p-5 flex flex-col justify-between relative group"
+                >
+                    <div class="glass-glare"></div>
+                    <div>
+                        <!-- Top Row: Badges & Bookmark -->
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${item.featuredInVideo ? `
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold bg-rose-500/20 text-rose-200 border border-rose-400/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                                        VIDEO #${item.videoOrder}
+                                    </span>
+                                ` : ''}
+                                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono liquid-pill text-slate-200">
+                                    ${item.category}
+                                </span>
+                            </div>
+
+                            <button 
+                                onclick="toggleBookmark('${item.id}', event)" 
+                                class="p-1.5 rounded-xl liquid-pill text-slate-300 hover:text-amber-300 transition cursor-pointer shrink-0"
+                                title="${isSaved ? 'Remove Bookmark' : 'Save Rabbit Hole'}"
+                            >
+                                <svg class="w-4 h-4 ${isSaved ? 'text-amber-300 fill-amber-300' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Title & Era -->
+                        <div class="mb-2">
+                            <h2 class="text-lg font-bold text-white group-hover:text-violet-200 transition leading-snug">
+                                ${item.title}
+                            </h2>
+                            <p class="text-xs font-mono text-slate-400 mt-0.5">${item.era} • ${item.status}</p>
+                        </div>
+
+                        <!-- Summary -->
+                        <p class="text-sm text-slate-200/90 leading-relaxed line-clamp-3 mb-4">
+                            ${item.summary}
+                        </p>
+                    </div>
+
+                    <!-- Bottom Section: Depth Meter + Direct Clickable Links -->
+                    <div class="pt-3.5 border-t border-white/10 space-y-3">
+                        <!-- Depth Indicator -->
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="text-slate-400">DEPTH LEVEL ${item.depth}/5</span>
+                            <div class="flex items-center gap-1">
+                                ${getDepthBars(item.depth)}
+                            </div>
+                        </div>
+
+                        <!-- Direct Clickable Link Buttons -->
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-300/90 block">Direct Links (Click to Open):</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${item.links.map(link => `
+                                    <a 
+                                        href="${link.url}" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium liquid-pill text-slate-100 hover:text-white transition active:scale-95"
+                                    >
+                                        ${getLinkIcon(link.type)}
+                                        <span>${link.label}</span>
+                                        <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                        </svg>
+                                    </a>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Inspect Full Dossier Button -->
+                        <button 
+                            onclick="openDossier('${item.id}')" 
+                            class="w-full mt-2 py-2.5 px-3 rounded-2xl liquid-pill hover:border-violet-400/50 text-xs font-mono font-medium text-violet-200 flex items-center justify-center gap-1.5 transition cursor-pointer"
+                        >
+                            <span>READ FULL DOSSIER &amp; CLUES</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function handleCardGlare(e, card) {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+        }
+
+        // --- MODAL LOGIC ---
+        function openDossier(id) {
+            const item = rabbitHoles.find(r => r.id === id);
+            if (!item) return;
+
+            modalBadges.innerHTML = `
+                ${item.featuredInVideo ? `
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-mono font-semibold bg-rose-500/20 text-rose-200 border border-rose-400/35">
+                        FEATURED IN VIDEO (#${item.videoOrder})
+                    </span>
+                ` : ''}
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono liquid-pill text-slate-200">
+                    ${item.category}
+                </span>
+            `;
+
+            modalTitle.textContent = item.title;
+            modalEra.textContent = item.era;
+            modalStatus.textContent = item.status;
+            modalDepthText.textContent = `Level ${item.depth} / 5`;
+            modalDescription.textContent = item.fullDetails;
+
+            modalFacts.innerHTML = item.facts.map(fact => `
+                <li class="flex items-start gap-2.5 liquid-input p-3 rounded-xl">
+                    <span class="text-violet-300 font-mono mt-0.5">▹</span>
+                    <span>${fact}</span>
+                </li>
+            `).join('');
+
+            modalLinks.innerHTML = item.links.map(link => `
+                <a 
+                    href="${link.url}" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-between gap-3 p-3.5 rounded-2xl liquid-pill hover:border-emerald-400/50 text-sm font-medium text-white transition group"
+                >
+                    <div class="flex items-center gap-2.5">
+                        ${getLinkIcon(link.type)}
+                        <span>${link.label}</span>
+                    </div>
+                    <svg class="w-4 h-4 text-slate-300 group-hover:text-emerald-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                    </svg>
+                </a>
+            `).join('');
+
+            dossierModal.classList.remove('hidden');
+            dossierModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDossier() {
+            dossierModal.classList.add('hidden');
+            dossierModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // --- EVENT LISTENERS ---
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+            renderCards();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderCards();
+        });
+
+        depthFilterSelect.addEventListener('change', (e) => {
+            depthFilter = e.target.value;
+            renderCards();
+        });
+
+        categoryPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                showSavedOnly = false;
+                toggleSavedBtn.classList.remove('liquid-pill-active');
+                
+                categoryPills.forEach(p => {
+                    p.classList.remove('liquid-pill-active', 'text-white');
+                    if (p.dataset.category === 'video') {
+                        p.classList.add('text-rose-200');
+                    } else {
+                        p.classList.add('text-slate-200');
+                    }
+                });
+
+                activeCategory = pill.dataset.category;
+                pill.classList.remove('text-slate-200', 'text-rose-200');
+                pill.classList.add('liquid-pill-active', 'text-white');
+                renderCards();
+            });
+        });
+
+        toggleSavedBtn.addEventListener('click', () => {
+            showSavedOnly = !showSavedOnly;
+            if (showSavedOnly) {
+                toggleSavedBtn.classList.add('liquid-pill-active');
+                showToast("Showing your saved rabbit holes");
+            } else {
+                toggleSavedBtn.classList.remove('liquid-pill-active');
+            }
+            renderCards();
+        });
+
+        randomBtn.addEventListener('click', () => {
+            const randomItem = rabbitHoles[Math.floor(Math.random() * rabbitHoles.length)];
+            openDossier(randomItem.id);
+        });
+
+        resetFiltersBtn.addEventListener('click', () => {
+            activeCategory = 'all';
+            searchQuery = '';
+            depthFilter = 'all';
+            showSavedOnly = false;
+            searchInput.value = '';
+            depthFilterSelect.value = 'all';
+            clearSearchBtn.classList.add('hidden');
+            toggleSavedBtn.classList.remove('liquid-pill-active');
+            
+            categoryPills.forEach(p => {
+                p.classList.remove('liquid-pill-active', 'text-white');
+                if (p.dataset.category === 'all') {
+                    p.classList.add('liquid-pill-active', 'text-white');
+                } else if (p.dataset.category === 'video') {
+                    p.classList.add('text-rose-200');
+                } else {
+                    p.classList.add('text-slate-200');
+                }
+            });
+            renderCards();
+        });
+
+        closeModalBtn.addEventListener('click', closeDossier);
+        dossierModal.addEventListener('click', (e) => {
+            if (e.target === dossierModal) closeDossier();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !dossierModal.classList.contains('hidden')) {
+                closeDossier();
+            }
+        });
+
+        // Initial render
+        updateSavedCount();
+        renderCards();
+    </script>
+</body>
+</html>
